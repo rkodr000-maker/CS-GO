@@ -2,6 +2,8 @@ name: Unity Android build
 
 on:
   workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
 
 jobs:
   build:
@@ -20,12 +22,12 @@ jobs:
         with:
           targetPlatform: Android
           buildsPath: build
-          buildName: CS-GO
+          buildName: Mirage
           allowDirtyBuild: true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CS-GO-Android
+          name: Mirage-Android
           path: build/**/*.apk
           if-no-files-found: error
