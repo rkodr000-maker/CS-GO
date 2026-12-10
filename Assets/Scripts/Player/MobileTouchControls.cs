@@ -26,10 +26,18 @@ public class MobileTouchControls : MonoBehaviour
         CreateHud();
     }
 
-    private void LateUpdate()
+    public static Vector2 ConsumeLook()
     {
+        Vector2 value = Look;
         Look = Vector2.zero;
+        return value;
+    }
+
+    public static bool ConsumeJump()
+    {
+        bool value = JumpPressed;
         JumpPressed = false;
+        return value;
     }
 
     private void CreateHud()
@@ -59,8 +67,10 @@ public class MobileTouchControls : MonoBehaviour
         baseImage.rectTransform.anchorMin = new Vector2(0, 0);
         baseImage.rectTransform.anchorMax = new Vector2(0, 0);
         baseImage.rectTransform.anchoredPosition = new Vector2(165, 165);
-        knob = MakePanel("Joystick Knob", baseImage.transform, new Vector2(.5f, .5f), new Vector2(.5f, .5f),
-            Vector2.zero, new Vector2(92, 92), new Color(0.75f, 0.82f, 0.92f, 0.8f)).rectTransform;
+        Image knobImage = MakePanel("Joystick Knob", baseImage.transform, new Vector2(.5f, .5f), new Vector2(.5f, .5f),
+            Vector2.zero, new Vector2(92, 92), new Color(0.75f, 0.82f, 0.92f, 0.8f));
+        knobImage.raycastTarget = false;
+        knob = knobImage.rectTransform;
         baseImage.gameObject.AddComponent<MoveSurface>().Setup(this, baseImage.rectTransform);
 
         // Jump button.
