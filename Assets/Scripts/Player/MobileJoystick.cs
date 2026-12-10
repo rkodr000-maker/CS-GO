@@ -8,6 +8,12 @@ public sealed class MobileJoystick : MonoBehaviour, IPointerDownHandler, IPointe
     [SerializeField] private RectTransform handle;
     [SerializeField, Range(0.1f, 1f)] private float handleRange = 0.38f;
 
+    public void Setup(RectTransform stickBackground, RectTransform stickHandle)
+    {
+        background = stickBackground;
+        handle = stickHandle;
+    }
+
     private void Awake()
     {
         if (background == null) background = transform as RectTransform;
