@@ -98,7 +98,7 @@ public sealed class MobileControlsHUD : MonoBehaviour
         Text label = labelObject.AddComponent<Text>();
         label.text = "JUMP";
         label.alignment = TextAnchor.MiddleCenter;
-        label.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         label.fontSize = 25;
         label.color = Color.white;
         RectTransform labelRect = label.rectTransform;
