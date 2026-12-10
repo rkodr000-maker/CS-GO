@@ -2,6 +2,8 @@ name: Unity license activation request
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/android-touch-controls]
 
 jobs:
   activation:
