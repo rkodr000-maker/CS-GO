@@ -2,6 +2,8 @@ name: Unity Android build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
 
@@ -31,3 +33,4 @@ jobs:
           name: Mirage-Android
           path: build/**/*.apk
           if-no-files-found: error
+          retention-days: 14
