@@ -22,3 +22,8 @@ GitHub Actions workflow `.github/workflows/android-build.yml` собирает A
 
 ## Что ещё не готово
 Это ранняя программная основа, а не готовая игра: полноценная игровая сцена, финальные 3D-модели и анимации, оружейная стрельба, сетевой режим, звуки, скины и оптимизация ещё требуют разработки и проверки на реальном Android-устройстве. Размер APK будет зависеть от реальных ресурсов, его нельзя честно обещать заранее.
+
+
+## Android build
+
+Pull request updates trigger the Unity Android build workflow. The repository must define the Unity license, email, and password Actions secrets before the build can complete. The generated APK is published as the `Mirage-Android` workflow artifact.
